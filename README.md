@@ -22,14 +22,39 @@ Discovery call prep turns a booked call into a short brief: who is on the call, 
 
 Trigger phrases: "prep me for a discovery call", "what should I ask this prospect", "agenda untuk call esok", "saya ada meeting dengan client".
 
+## Works with
+
+Claude Code, OpenAI Codex, OpenCode, and any Agent Skills-compatible tool.
+
 ## Install
 
 This is a text-only Agent Skill. It needs no API keys, scripts, or services.
+
+| Tool | User-level install | Project-level install |
+|---|---|---|
+| Claude Code | `~/.claude/skills/discovery-call-prep` | `.claude/skills/discovery-call-prep` |
+| OpenAI Codex | `~/.agents/skills/discovery-call-prep` | `.agents/skills/discovery-call-prep` |
+| OpenCode | `~/.config/opencode/skills/discovery-call-prep` | `.opencode/skills/discovery-call-prep` |
+| Other Agent Skills tools | your tool's skills directory | your project's skills directory |
 
 ### Claude Code
 
 ```bash
 git clone https://github.com/Kohimedia/discovery-call-prep.git ~/.claude/skills/discovery-call-prep
+```
+
+### OpenAI Codex
+
+```bash
+git clone https://github.com/Kohimedia/discovery-call-prep.git ~/.agents/skills/discovery-call-prep
+```
+
+Older Codex builds read `~/.codex/skills/discovery-call-prep` instead. If Codex does not
+detect the skill, enable skills in `~/.codex/config.toml`:
+
+```toml
+[features]
+skills = true
 ```
 
 ### OpenCode
@@ -87,7 +112,7 @@ Agenda: 3 min opening, 7 min current process, 8 min impact, 7 min decision, 5 mi
 This skill ships with 10 cases: 6 normal, 2 edge, 2 adversarial. See
 `evals/README.md` and `evals/results/summary.md`.
 
-Status: needs review — 9/10 cases, mean score 82.3.
+Status: passed 10/10 cases (mean score 92.0) on 2026-12-06.
 
 ## Regional notes
 
